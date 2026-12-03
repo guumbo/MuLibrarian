@@ -1,0 +1,34 @@
+# μ Librarian
+
+μ Librarian is a local music library and player built with .NET MAUI for Windows and Android. Add music folders, scan their tracks, and browse your collection by performer, album, genre, or folder.
+
+## Features
+
+- Play music with track and album navigation, playback controls, and a seek bar.
+- View track details, album artwork, and available metadata.
+- Build an Up Next queue and save or load it as a named playlist.
+- Generate or queue a playlist from selected genres.
+- Restore the previous queue, track, and saved playback position.
+- Review scan warnings and scan performance history.
+
+Saved playlists refer to tracks by their file paths. Tracks that have been moved or removed are skipped when a playlist is loaded. Removing tracks from Up Next offers a choice between keeping or deleting the underlying files; read the confirmation before choosing.
+
+## Requirements
+
+- Windows 10 version 1809 or later, or Android 5.0 (API 21) or later, as specified by the project. Device and format support may vary.
+- Music files accessible on the device. Android may request permission to access audio files and selected folders.
+
+## Getting started
+
+1. Open the Folders page and add the folders containing your music.
+2. Scan the folders to build the library.
+3. Browse by performer, album, genre, or folder, then play or add tracks to Up Next.
+4. Use the Up Next toolbar to save or load a named playlist.
+
+## Building from source
+
+1. Install Visual Studio with .NET MAUI support, a .NET 10 SDK, and the workloads needed for your target platform.
+2. Open `MuLibrarian.slnx` and allow NuGet packages to restore.
+3. Select the Windows Machine or an Android device/emulator target, then build and run.
+
+The project targets `net10.0-android` and, on Windows, `net10.0-windows10.0.19041.0`. Windows builds are configured as unpackaged applications. See [ICON-TROUBLESHOOTING.md](ICON-TROUBLESHOOTING.md) for notes on icon generation and Windows resource output.
