@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MusicPlayer.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MusicPlayer"
+    Title="μ Librarian"
+    Shell.FlyoutBehavior="Disabled">
+
+    <TabBar>
+        <ShellContent Title="Now Playing" Shell.TabBarIsVisible="False" Shell.NavBarIsVisible="False" ContentTemplate="{DataTemplate local:MainPage}" Route="now-playing" />
+        <ShellContent Title="Up Next" Shell.TabBarIsVisible="False" Shell.NavBarIsVisible="False" ContentTemplate="{DataTemplate local:UpNextPage}" Route="up-next" />
+        <ShellContent Title="Performers" Shell.TabBarIsVisible="False" Shell.NavBarIsVisible="False" ContentTemplate="{DataTemplate local:PerformersPage}" Route="performers" />
+        <ShellContent Title="Albums" Shell.TabBarIsVisible="False" Shell.NavBarIsVisible="False" ContentTemplate="{DataTemplate local:AlbumsPage}" Route="albums" />
+        <ShellContent Title="Genres" Shell.TabBarIsVisible="False" Shell.NavBarIsVisible="False" ContentTemplate="{DataTemplate local:GenrePlaylistPage}" Route="genres" />
+        <ShellContent Title="Folders" Shell.TabBarIsVisible="False" Shell.NavBarIsVisible="False" ContentTemplate="{DataTemplate local:FoldersPage}" Route="folders" />
+        <ShellContent Title="Scan Log" Shell.TabBarIsVisible="False" Shell.NavBarIsVisible="False" ContentTemplate="{DataTemplate local:ScanLogPage}" Route="scan-log" />
+    </TabBar>
+
+</Shell>

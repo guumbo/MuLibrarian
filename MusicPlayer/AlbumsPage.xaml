@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:MusicContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                        xmlns:local="clr-namespace:MusicPlayer"
+                        x:Class="MusicPlayer.AlbumsPage"
+                        Title="Albums">
+    <Grid Padding="20" RowDefinitions="Auto,*" RowSpacing="14">
+        <Grid ColumnDefinitions="Auto,4*,Auto" ColumnSpacing="8">
+            <Label Text="💾" Style="{StaticResource SectionHeader}" VerticalOptions="Center" SemanticProperties.Description="Albums" />
+            <Entry x:Name="AlbumFilterEntry" Grid.Column="1" Placeholder="Album Filter…" TextChanged="OnAlbumFilterChanged" />
+            <Button Grid.Column="2" Text="×" Clicked="OnClearFilterClicked" SemanticProperties.Description="Clear album filters" />
+        </Grid>
+        <Border Grid.Row="1" Style="{StaticResource ListSurfaceBorderStyle}">
+            <CollectionView x:Name="AlbumsView" SelectionMode="None" BackgroundColor="{StaticResource AliceBlue}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="2" Padding="8" Stroke="#DCE2EA">
+                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Title}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Performer}" FontSize="12" TextColor="#687386" />
+                                    <Label Text="{Binding Genres}" FontSize="12" TextColor="#687386" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Text="▶" Clicked="OnAlbumPlayClicked" SemanticProperties.Description="Play album" />
+                                <Button Grid.Column="2" Text="▼ ☰" Clicked="OnAlbumQueueClicked" SemanticProperties.Description="Add album to Up Next" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Border>
+    </Grid>
+</local:MusicContentPage>

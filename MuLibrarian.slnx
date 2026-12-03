@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MusicPlayer/MuLibrarian.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

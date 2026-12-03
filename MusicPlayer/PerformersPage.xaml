@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:MusicContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                        xmlns:local="clr-namespace:MusicPlayer"
+                        x:Class="MusicPlayer.PerformersPage"
+                        Title="Performers">
+    <Grid Padding="20" RowDefinitions="Auto,*" RowSpacing="14">
+        <Grid ColumnDefinitions="Auto,4*,Auto" ColumnSpacing="8">
+            <Label Text="👤" Style="{StaticResource SectionHeader}" VerticalOptions="Center" SemanticProperties.Description="Performers" />
+            <Entry x:Name="PerformerFilterEntry" Grid.Column="1" Placeholder="Filter…" TextChanged="OnPerformerFilterChanged" />
+            <Button Grid.Column="2" Text="×" Clicked="OnClearPerformerFilterClicked" SemanticProperties.Description="Clear performer filter" />
+        </Grid>
+        <Border Grid.Row="1" Style="{StaticResource ListSurfaceBorderStyle}">
+            <CollectionView x:Name="PerformersView" SelectionMode="Single" SelectionChanged="OnPerformerSelected" BackgroundColor="{StaticResource AliceBlue}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate><Label Text="{Binding .}" Padding="10" /></DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Border>
+    </Grid>
+</local:MusicContentPage>

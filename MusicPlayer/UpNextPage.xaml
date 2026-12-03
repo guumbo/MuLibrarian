@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:MusicContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                        xmlns:local="clr-namespace:MusicPlayer"
+                        x:Class="MusicPlayer.UpNextPage"
+                        Title="Up Next">
+    <Grid Padding="12" RowDefinitions="Auto,*" RowSpacing="8">
+        <HorizontalStackLayout Spacing="8" HorizontalOptions="End">
+            <Button Text="📂" Clicked="OnLoadPlaylistClicked" SemanticProperties.Description="Load a playlist into Up Next" />
+            <Button Text="💾" Clicked="OnSavePlaylistClicked" SemanticProperties.Description="Save Up Next as a playlist" />
+            <Button Text="🗑" Clicked="OnRemoveSelectedClicked" SemanticProperties.Description="Remove selected tracks from Up Next" />
+        </HorizontalStackLayout>
+        <Border Grid.Row="1" Style="{StaticResource ListSurfaceBorderStyle}">
+            <CollectionView x:Name="UpNextView" SelectionMode="None" BackgroundColor="{StaticResource AliceBlue}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="4" Padding="0" Stroke="{StaticResource MidnightBlue}" StrokeThickness="1" BackgroundColor="{StaticResource AliceBlue}">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" Padding="8" BackgroundColor="{StaticResource AliceBlue}">
+                                <Grid.Triggers>
+                                    <DataTrigger TargetType="Grid" Binding="{Binding IsCurrent}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource CornflowerBlue}" />
+                                    </DataTrigger>
+                                </Grid.Triggers>
+                                <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" VerticalOptions="Center" />
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding TrackTitleDisplay}" FontAttributes="Bold" LineBreakMode="TailTruncation">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsCurrent}" Value="True">
+                                                <Setter Property="TextColor" Value="{StaticResource AliceBlue}" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                    <Label Text="{Binding Performer}" FontSize="12" />
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Label Text="{Binding BitrateDisplay}" FontSize="12" />
+                                        <Label Text="{Binding GenreDisplay}" FontSize="12" />
+                                    </HorizontalStackLayout>
+                                    <Label Text="{Binding FilePath}" FontSize="11" LineBreakMode="CharacterWrap" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="2" Spacing="4" VerticalOptions="Center">
+                                    <Button Text="▶" CommandParameter="{Binding .}" Clicked="OnPlayTrackClicked" SemanticProperties.Description="Play this track" />
+                                    <Button Text="⋮" CommandParameter="{Binding .}" Clicked="OnTrackMenuClicked" SemanticProperties.Description="Track actions" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Border>
+    </Grid>
+</local:MusicContentPage>

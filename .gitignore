@@ -1,0 +1,16 @@
+# Build output
+**/bin/
+**/obj/
+.vs/
+**/.vs/
+
+# User-specific files
+*.user
+*.suo
+
+# Generated application packages
+**/AppPackages/
+**/BundleArtifacts/
+
+# OS-generated files
+.DS_Store
