@@ -6,6 +6,7 @@ public partial class TrackDetailsPage : ContentPage
 {
     private readonly MediaTrack _track;
     private bool _hasLoaded;
+    private Label? _genreValue;
 
     public TrackDetailsPage(MediaTrack track)
     {
@@ -20,7 +21,11 @@ public partial class TrackDetailsPage : ContentPage
     {
         base.OnAppearing();
         if (_hasLoaded)
+        {
+            if (_genreValue is not null)
+                _genreValue.Text = _track.GenreDisplay;
             return;
+        }
 
         _hasLoaded = true;
         await LoadDetailsAsync();
@@ -70,7 +75,7 @@ public partial class TrackDetailsPage : ContentPage
                 ("File name", fileName),
                 ("Type", Path.GetExtension(fileName)),
                 ("Size", $"{fileLength:N0} bytes"),
-                ("Location", _track.FilePath));
+                ("Location", MediaFileAccess.GetDisplayPath(_track.FilePath)));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException)
         {
@@ -78,7 +83,7 @@ public partial class TrackDetailsPage : ContentPage
                 ? $"Could not read file properties: {ex.Message}"
                 : $"{DetailsErrorLabel.Text}{Environment.NewLine}Could not read file properties: {ex.Message}";
             DetailsErrorLabel.IsVisible = true;
-            AddRows(FilePropertiesLayout, ("Location", _track.FilePath));
+            AddRows(FilePropertiesLayout, ("Location", MediaFileAccess.GetDisplayPath(_track.FilePath)));
         }
     }
 
@@ -120,20 +125,47 @@ public partial class TrackDetailsPage : ContentPage
         return result is { Length: > 0 } ? string.Join(", ", result) : "Not set";
     }
 
-    private static void AddRows(VerticalStackLayout container, params (string Name, string Value)[] rows)
+    private async void OnEditGenreClicked(object? sender, EventArgs e)
+    {
+        try
+        {
+            await Navigation.PushModalAsync(new NavigationPage(new GenreEditPage(_track)));
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or NotSupportedException)
+        {
+            DetailsErrorLabel.Text = $"Could not open the genre editor: {ex.Message}";
+            DetailsErrorLabel.IsVisible = true;
+        }
+    }
+
+    private void AddRows(VerticalStackLayout container, params (string Name, string Value)[] rows)
     {
         foreach (var (name, value) in rows)
         {
             var row = new VerticalStackLayout { Spacing = 1 };
+            var caption = new Label { Text = name, FontSize = 12, TextColor = Color.FromArgb("#F0F8FF"), FontAttributes = FontAttributes.Bold, VerticalOptions = LayoutOptions.Center };
+            View header = caption;
+            if (name == "Genre")
+            {
+                var button = new Button { Text = "✎", FontSize = 20, Padding = 0, WidthRequest = 44, HeightRequest = 40, BackgroundColor = Colors.Transparent, TextColor = Color.FromArgb("#F0F8FF") };
+                SemanticProperties.SetDescription(button, "Edit genres");
+                button.Clicked += OnEditGenreClicked;
+                var headerLayout = new HorizontalStackLayout { Spacing = 4 };
+                headerLayout.Children.Add(button);
+                headerLayout.Children.Add(caption);
+                header = headerLayout;
+            }
             row.Children.Add(new Border
             {
                 BackgroundColor = Color.FromArgb("#6495ED"),
                 StrokeThickness = 0,
                 StrokeShape = new RoundRectangle { CornerRadius = new CornerRadius(5) },
                 Padding = new Thickness(6, 2),
-                Content = new Label { Text = name, FontSize = 12, TextColor = Color.FromArgb("#F0F8FF"), FontAttributes = FontAttributes.Bold }
+                Content = header
             });
-            row.Children.Add(new Label { Text = value, FontSize = 15, TextColor = Color.FromArgb("#191970"), LineBreakMode = LineBreakMode.WordWrap });
+            var valueLabel = new Label { Text = value, FontSize = 15, TextColor = Color.FromArgb("#191970"), LineBreakMode = LineBreakMode.WordWrap };
+            if (name == "Genre") _genreValue = valueLabel;
+            row.Children.Add(valueLabel);
             container.Children.Add(row);
         }
     }

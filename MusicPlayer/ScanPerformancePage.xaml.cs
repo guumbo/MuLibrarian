@@ -4,12 +4,39 @@ namespace MusicPlayer;
 
 public partial class ScanPerformancePage : ContentPage
 {
+    private bool backNavigationInProgress;
+
     public ScanPerformancePage()
     {
         InitializeComponent();
     }
 
     private async void OnCloseClicked(object? sender, EventArgs e) => await Navigation.PopModalAsync();
+
+    protected override bool OnBackButtonPressed()
+    {
+        if (!backNavigationInProgress)
+            NavigateBackToNowPlaying();
+        return true;
+    }
+
+    private async void NavigateBackToNowPlaying()
+    {
+        backNavigationInProgress = true;
+        try
+        {
+            await Navigation.PopModalAsync();
+            await Shell.Current.GoToAsync("//now-playing");
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or NotSupportedException)
+        {
+            MusicPlayerSession.Current.ReportStatus($"Could not navigate back: {ex.Message}");
+        }
+        finally
+        {
+            backNavigationInProgress = false;
+        }
+    }
 
     protected override async void OnAppearing()
     {

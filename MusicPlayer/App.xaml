@@ -9,6 +9,7 @@
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <local:MediaPathDisplayConverter x:Key="MediaPathDisplayConverter" />
             <Style x:Key="MediaButtonStyle" TargetType="Button">
                 <Setter Property="HeightRequest" Value="40" />
                 <Setter Property="MaximumWidthRequest" Value="52" />

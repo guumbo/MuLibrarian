@@ -175,14 +175,14 @@
     <Style TargetType="Label" x:Key="SectionHeader">
         <Setter Property="TextColor" Value="{StaticResource AliceBlue}" />
         <Setter Property="BackgroundColor" Value="{StaticResource CornflowerBlue}" />
-        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontSize" Value="12" />
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="Padding" Value="10,6" />
     </Style>
 
     <Style TargetType="Label" x:Key="Headline">
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource MidnightBlue}, Dark={StaticResource White}}" />
-        <Setter Property="FontSize" Value="32" />
+        <Setter Property="FontSize" Value="12" />
         <Setter Property="HorizontalOptions" Value="Center" />
         <Setter Property="HorizontalTextAlignment" Value="Center" />
     </Style>

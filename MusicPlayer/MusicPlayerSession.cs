@@ -90,6 +90,8 @@ public sealed class MusicPlayerSession
 
     public async Task ScanAsync(IProgress<LibraryScanProgress> progress)
     {
+        if (IsBusy)
+            throw new InvalidOperationException("Another library operation is already in progress.");
         IsBusy = true;
         ScanningProgress = null;
         ScanWarnings.Clear();
@@ -139,6 +141,63 @@ public sealed class MusicPlayerSession
 
     public static IEnumerable<string> GetGenres(MediaTrack track) => track.Genre
         .Split(new[] { ';', ',' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+    public async Task<GenreSaveResult> SaveGenresAsync(MediaTrack track, IReadOnlyList<string> genres, bool album)
+    {
+        if (IsBusy)
+            throw new InvalidOperationException("Wait for the current library operation to finish.");
+        var targets = album
+            ? Tracks.Where(item => item.Performer.Equals(track.Performer, StringComparison.OrdinalIgnoreCase) && item.Album.Equals(track.Album, StringComparison.OrdinalIgnoreCase)).ToList()
+            : Tracks.Where(item => item.FilePath.Equals(track.FilePath, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (targets.Count == 0 || !targets.Any(item => item.FilePath.Equals(track.FilePath, StringComparison.OrdinalIgnoreCase)))
+            throw new InvalidOperationException("The current track is no longer in the library. Rescan the library and try again.");
+
+        IsBusy = true;
+        ScanningProgress = null;
+        StatusChanged?.Invoke(this, EventArgs.Empty);
+        var saved = 0;
+        var failures = new List<string>();
+        var genreText = string.Join("; ", genres);
+        try
+        {
+            if (CurrentTrack is { } current && targets.Any(item => item.FilePath.Equals(current.FilePath, StringComparison.OrdinalIgnoreCase)))
+                Stop();
+            foreach (var target in targets)
+            {
+                try
+                {
+                    await Task.Run(() => GenreTagWriter.Write(target.FilePath, genres));
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException or InvalidOperationException or ArgumentException or TagLib.CorruptFileException or TagLib.UnsupportedFormatException or IndexOutOfRangeException)
+                {
+                    failures.Add($"{target.Title} ({MediaFileAccess.GetDisplayPath(target.FilePath)}): file save failed and may be incomplete; check the file and rescan: {ex.Message}");
+                    continue;
+                }
+
+                foreach (var item in Tracks.Concat(UpNext).Concat(_currentAlbumTracks).Append(track))
+                    if (item.FilePath.Equals(target.FilePath, StringComparison.OrdinalIgnoreCase)) item.Genre = genreText;
+                if (CurrentTrack is { } playing && playing.FilePath.Equals(target.FilePath, StringComparison.OrdinalIgnoreCase))
+                    playing.Genre = genreText;
+                saved++;
+                try
+                {
+                    await _library.UpdateGenreAsync(target.FilePath, genreText);
+                }
+                catch (Exception ex) when (ex is SQLite.SQLiteException or InvalidOperationException)
+                {
+                    failures.Add($"{target.Title}: file updated, but library update failed; rescan the library: {ex.Message}");
+                }
+            }
+            RefreshBrowse();
+            SetStatus($"Updated genres in {saved} of {targets.Count} file(s)." + (failures.Count > 0 ? $" {failures.Count} error(s); see the genre editor." : ""));
+            return new GenreSaveResult(saved, targets.Count, failures);
+        }
+        finally
+        {
+            IsBusy = false;
+            StatusChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
 
     public static bool MatchesLikeFilter(string value, string? filter) =>
         string.IsNullOrWhiteSpace(filter) || value.Contains(filter.Trim(), StringComparison.OrdinalIgnoreCase);

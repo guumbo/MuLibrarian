@@ -65,6 +65,13 @@ public sealed class MusicLibraryService
 
     public Task DeleteTrackAsync(MediaTrack track) => _database.DeleteAsync(track);
 
+    public async Task UpdateGenreAsync(string filePath, string genre)
+    {
+        var updated = await _database.ExecuteAsync("UPDATE MediaTrack SET Genre = ? WHERE FilePath = ?", genre, filePath);
+        if (updated != 1)
+            throw new InvalidOperationException("The track is no longer in the library database.");
+    }
+
     public async Task<LibraryScanResult> ScanAsync(IReadOnlyCollection<string> folders, IProgress<LibraryScanProgress>? progress = null)
     {
         var scanStartedUtc = DateTime.UtcNow;

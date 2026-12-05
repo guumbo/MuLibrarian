@@ -16,7 +16,7 @@
             <Border Style="{StaticResource ListSurfaceBorderStyle}">
                 <CollectionView x:Name="FoldersView" HeightRequest="180" SelectionMode="Single" SelectionChanged="OnFolderSelectionChanged" BackgroundColor="{StaticResource AliceBlue}">
                     <CollectionView.ItemTemplate>
-                        <DataTemplate><Label Text="{Binding .}" Padding="8" LineBreakMode="MiddleTruncation" /></DataTemplate>
+                        <DataTemplate><Label Text="{Binding ., Converter={StaticResource MediaPathDisplayConverter}}" Padding="8" LineBreakMode="MiddleTruncation" /></DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>
             </Border>

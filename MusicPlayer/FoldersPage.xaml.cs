@@ -62,7 +62,7 @@ public partial class FoldersPage : MusicContentPage
             var folder = await FolderPickerService.PickFolderAsync();
             if (string.IsNullOrWhiteSpace(folder)) return;
             Session.AddFolder(folder);
-            FolderEntry.Text = folder;
+            FolderEntry.Text = MediaFileAccess.GetDisplayPath(folder);
         }
         catch (UnauthorizedAccessException ex)
         {
@@ -78,8 +78,11 @@ public partial class FoldersPage : MusicContentPage
         }
     }
 
-    private void OnFolderSelectionChanged(object? sender, Microsoft.Maui.Controls.SelectionChangedEventArgs e) =>
-        FolderEntry.Text = e.CurrentSelection.FirstOrDefault() as string ?? string.Empty;
+    private void OnFolderSelectionChanged(object? sender, Microsoft.Maui.Controls.SelectionChangedEventArgs e)
+    {
+        var folder = e.CurrentSelection.FirstOrDefault() as string;
+        FolderEntry.Text = folder is null ? string.Empty : MediaFileAccess.GetDisplayPath(folder);
+    }
 
     private void OnRemoveFolderClicked(object? sender, EventArgs e)
     {

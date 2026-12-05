@@ -38,7 +38,7 @@
                                         <Label Text="{Binding BitrateDisplay}" FontSize="12" />
                                         <Label Text="{Binding GenreDisplay}" FontSize="12" />
                                     </HorizontalStackLayout>
-                                    <Label Text="{Binding FilePath}" FontSize="11" LineBreakMode="CharacterWrap" />
+                                    <Label Text="{Binding FilePath, Converter={StaticResource MediaPathDisplayConverter}}" FontSize="11" LineBreakMode="CharacterWrap" />
                                 </VerticalStackLayout>
                                 <VerticalStackLayout Grid.Column="2" Spacing="4" VerticalOptions="Center">
                                     <Button Text="▶" CommandParameter="{Binding .}" Clicked="OnPlayTrackClicked" SemanticProperties.Description="Play this track" />

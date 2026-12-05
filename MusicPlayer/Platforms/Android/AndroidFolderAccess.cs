@@ -23,6 +23,38 @@ internal static class AndroidFolderAccess
         return Path.Combine(FileSystem.AppDataDirectory, "selected-folders", key);
     }
 
+    public static string GetDisplayPath(string path)
+    {
+        if (!Uri.TryCreate(path, UriKind.Absolute, out var parsedUri) ||
+            !parsedUri.Scheme.Equals("content", StringComparison.OrdinalIgnoreCase))
+            return path;
+
+        var androidUri = Android.Net.Uri.Parse(path);
+        if (androidUri is null || !string.Equals(androidUri.Authority, "com.android.externalstorage.documents", StringComparison.OrdinalIgnoreCase))
+            return path;
+
+        var uriPath = androidUri.Path ?? string.Empty;
+        var documentId = uriPath.Contains("/document/", StringComparison.Ordinal)
+            ? DocumentsContract.GetDocumentId(androidUri)
+            : uriPath.Contains("/tree/", StringComparison.Ordinal)
+                ? DocumentsContract.GetTreeDocumentId(androidUri)
+                : null;
+        if (string.IsNullOrWhiteSpace(documentId))
+            return path;
+
+        var separatorIndex = documentId.IndexOf(':');
+        if (separatorIndex <= 0)
+            return path;
+
+        var volumeId = documentId[..separatorIndex];
+        var rootPath = volumeId.Equals("primary", StringComparison.OrdinalIgnoreCase)
+            ? "/storage/emulated/0"
+            : $"/storage/{volumeId}";
+        var relativePath = documentId[(separatorIndex + 1)..].Replace('\\', '/');
+        var segments = relativePath.Split('/', StringSplitOptions.RemoveEmptyEntries);
+        return segments.Length == 0 ? rootPath : $"{rootPath}/{string.Join('/', segments)}";
+    }
+
     public static void EnumerateAudioFiles(string folder, Action<AndroidAudioDocument> onAudioFile)
     {
         if (!IsTreeUri(folder))

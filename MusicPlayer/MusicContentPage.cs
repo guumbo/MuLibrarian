@@ -4,7 +4,70 @@ namespace MusicPlayer;
 
 public abstract class MusicContentPage : ContentPage
 {
+    private bool backNavigationInProgress;
+
     protected MusicPlayerSession Session => MusicPlayerSession.Current;
+
+    protected override bool OnBackButtonPressed()
+    {
+        if (Navigation.NavigationStack.Count > 1 || Navigation.ModalStack.Count > 0)
+            return base.OnBackButtonPressed();
+
+        if (this is MainPage)
+        {
+            if (!backNavigationInProgress)
+                ConfirmExit();
+            return true;
+        }
+
+        var route = this switch
+        {
+            AlbumsPage => "up-next",
+            UpNextPage or PerformersPage or GenrePlaylistPage or FoldersPage or ScanLogPage => "now-playing",
+            _ => null
+        };
+        if (route is null)
+            return base.OnBackButtonPressed();
+
+        if (!backNavigationInProgress)
+            NavigateBackToTab(route);
+        return true;
+    }
+
+    private async void ConfirmExit()
+    {
+        backNavigationInProgress = true;
+        try
+        {
+            if (await DisplayAlertAsync("Exit application?", "Do you want to exit μ Librarian?", "Exit", "Cancel"))
+                (Application.Current ?? throw new InvalidOperationException("The application is unavailable.")).Quit();
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or NotSupportedException)
+        {
+            Session.ReportStatus($"Could not exit the application: {ex.Message}");
+        }
+        finally
+        {
+            backNavigationInProgress = false;
+        }
+    }
+
+    private async void NavigateBackToTab(string route)
+    {
+        backNavigationInProgress = true;
+        try
+        {
+            await Shell.Current.GoToAsync($"//{route}");
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or NotSupportedException)
+        {
+            Session.ReportStatus($"Could not navigate back: {ex.Message}");
+        }
+        finally
+        {
+            backNavigationInProgress = false;
+        }
+    }
 
     protected void InitializeStatusBar()
     {
@@ -19,7 +82,7 @@ public abstract class MusicContentPage : ContentPage
             ("Now Playing", "▶", "now-playing"),
             ("Up Next", "☰", "up-next"),
             ("Performers", "👤", "performers"),
-            ("Albums", "💾", "albums"),
+            ("Albums", "", "albums"),
             ("Genres", "♫", "genres"),
             ("Folders", "📁", "folders"),
             ("Scan Log", "📜", "scan-log")
@@ -44,6 +107,8 @@ public abstract class MusicContentPage : ContentPage
                 HorizontalOptions = LayoutOptions.Fill,
                 VerticalOptions = LayoutOptions.Fill
             };
+            if (destination.Route == "albums")
+                button.ImageSource = "vinyl_record.png";
             SemanticProperties.SetDescription(button, destination.PageTitle);
             SemanticProperties.SetHint(button, $"Open {destination.PageTitle}");
             button.Clicked += async (_, _) => await Shell.Current.GoToAsync($"//{destination.Route}");

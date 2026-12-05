@@ -26,6 +26,8 @@ public static partial class MediaFileAccess
             ? AndroidFolderAccess.GetDisplayName(path, fallback)
             : Path.GetFileName(path) is { Length: > 0 } fileName ? fileName : fallback;
 
+    private static partial string GetPlatformDisplayPath(string path) => AndroidFolderAccess.GetDisplayPath(path);
+
     private static partial long GetPlatformFileLength(string path) =>
         AndroidFolderAccess.IsTreeUri(path) ? AndroidFolderAccess.GetFileLength(path) : new FileInfo(path).Length;
 }
