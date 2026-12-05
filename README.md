@@ -1,10 +1,12 @@
 # μ Librarian
 
-μ Librarian is a local music library and player built with .NET MAUI for Windows and Android. Add music folders, scan their tracks, and browse your collection by performer, album, genre, or folder.
+μ Librarian is a local music library and player built with .NET MAUI for Windows and Android. Pick a performer, select some albums, add them to the Up Next list and play the list. Or select some genres, generate a playlist on the Up Next tab. Initially you need to add local music folders, scan their tracks, then you can browse your collection by performer, album, genre, or folder.
+
+I created this project as a learning experience to see if GitHub Copilot could create a useful program for my cell phone. I intentionally did not touch any of the code. I started with a blank .Net Maui application with a blank content page. Within a single day I had a functional media player. By the start of the third day I had to stop myself from adding features. What you get is a somewhat clunky very functional media player which I actually like to use. I liked it so much I made the Windows Machine emulator version become a full blown windows application.
 
 ## Features
 
-- Play music with track and album navigation, playback controls, and a seek bar.
+- Play music with track and album navigation, playback controls, and a position scroll bar.
 - View track details, album artwork, and available metadata.
 - Build an Up Next queue and save or load it as a named playlist.
 - Generate or queue a playlist from selected genres.
@@ -18,7 +20,10 @@ Saved playlists refer to tracks by their file paths. Tracks that have been moved
 - Windows 10 version 1809 or later, or Android 5.0 (API 21) or later, as specified by the project. Device and format support may vary.
 - Music files accessible on the device. Android may request permission to access audio files and selected folders.
 
-## Getting started
+## Getting Started as a Windows or Android user
+*** Installer coming soon
+
+## Getting Started as a Developer
 
 1. Open the Folders page and add the folders containing your music.
 2. Scan the folders to build the library.
