@@ -379,6 +379,7 @@ public sealed class MusicLibraryService
         long metadataReadMilliseconds = 0;
         var workerTimer = Stopwatch.StartNew();
         var lastProgressReport = Stopwatch.GetTimestamp();
+        var recentCompletionSeconds = new Queue<double>();
         progress?.Report(new LibraryScanProgress("Scanning audio metadata…", null));
 
         foreach (var file in discoveredFiles.GetConsumingEnumerable(cancellationToken))
@@ -455,12 +456,15 @@ public sealed class MusicLibraryService
                 fileTimer.Stop();
                 metadataReadMilliseconds += fileTimer.ElapsedMilliseconds;
                 processedFiles++;
+                recentCompletionSeconds.Enqueue(workerTimer.Elapsed.TotalSeconds);
+                if (recentCompletionSeconds.Count > EtaRateWindow)
+                    recentCompletionSeconds.Dequeue();
                 if (Stopwatch.GetElapsedTime(lastProgressReport) >= TimeSpan.FromMilliseconds(250))
                 {
                     double? progressValue = expectedFileCount > 0 ? Math.Min(1d, (double)processedFiles / expectedFileCount) : null;
                     var etaText = processedFiles >= 100 && expectedFileCount > processedFiles
-                        ? $" · ≈ {FormatTimeRemaining((expectedFileCount - processedFiles) / (processedFiles / workerTimer.Elapsed.TotalSeconds))} left"
-                        : " · ≈ -- min left";
+                        ? $" ≈ {FormatTimeRemaining(EstimateSecondsRemaining(expectedFileCount - processedFiles, recentCompletionSeconds))} left"
+                        : " ≈ -- min left";
                     progress?.Report(new LibraryScanProgress($"Scanned: {processedFiles}/{expectedFileCount}{etaText}", progressValue));
                     lastProgressReport = Stopwatch.GetTimestamp();
                 }
@@ -473,6 +477,21 @@ public sealed class MusicLibraryService
             1));
 
         return new MetadataScanResult(refreshedTracks, warnings, processedFiles, metadataReadMilliseconds, workerTimer.ElapsedMilliseconds);
+    }
+
+    private const int EtaRateWindow = 200;
+
+    private static double EstimateSecondsRemaining(int remainingFiles, Queue<double> completionSeconds)
+    {
+        if (completionSeconds.Count < 2)
+            return 0;
+
+        var span = completionSeconds.Last() - completionSeconds.Peek();
+        if (span <= 0)
+            return 0;
+
+        var filesPerSecond = (completionSeconds.Count - 1) / span;
+        return remainingFiles / filesPerSecond;
     }
 
     private static string FormatTimeRemaining(double seconds)
