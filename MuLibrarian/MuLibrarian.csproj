@@ -39,7 +39,9 @@
 		<ApplicationVersion>4</ApplicationVersion>
 
 		<!-- To develop, package, and publish an app to the Microsoft Store, see: https://aka.ms/MauiTemplateUnpackaged -->
-		<WindowsPackageType>MSIX</WindowsPackageType>
+		<!--<WindowsPackageType>MSIX</WindowsPackageType>-->
+		<WindowsPackageType>None</WindowsPackageType>
+		<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
 		<AppxPackageSigningEnabled Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">true</AppxPackageSigningEnabled>
 		<PackageCertificateKeyFile Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">$(USERPROFILE)\MuLibrarian-keys\mulibrarian-msix.pfx</PackageCertificateKeyFile>
 		<PackageCertificatePassword Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">$(MULIBRARIAN_STORE_PASS)</PackageCertificatePassword>
@@ -108,6 +110,10 @@
 	  <MauiXaml Update="UpNextPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Properties\NewFolder\" />
 	</ItemGroup>
 
 	<!-- Keep only US English WinUI native language resources in Windows build output. -->

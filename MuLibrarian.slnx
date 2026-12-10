@@ -2,4 +2,7 @@
   <Project Path="MuLibrarian/MuLibrarian.csproj">
     <Deploy />
   </Project>
+  <Project Path="MuLibrarian_Setup/MuLibrarian_Setup.vdproj" Type="Installer">
+    <Build />
+  </Project>
 </Solution>
