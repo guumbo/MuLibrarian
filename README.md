@@ -23,7 +23,11 @@ The previous playback queue is stored in the app's local data as `playback-state
 - Music files accessible on the device. Android may request permission to access audio files and selected folders.
 
 ## Getting Started as a Windows or Android user
-*** Installer coming soon
+
+Download the latest release from the [Releases](https://github.com/guumbo/MuLibrarian/releases) page:
+
+- **Windows:** run `MuLibrarian_Setup.msi`.
+- **Android:** install the signed `.apk` on your device. You may need to allow installs from your browser or file manager.
 
 ## Getting Started as a Developer
 
