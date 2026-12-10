@@ -1,0 +1,30 @@
+﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MuLibrarian"
+             x:Class="MuLibrarian.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <local:MediaPathDisplayConverter x:Key="MediaPathDisplayConverter" />
+            <Style x:Key="MediaButtonStyle" TargetType="Button">
+                <Setter Property="HeightRequest" Value="40" />
+                <Setter Property="MaximumWidthRequest" Value="52" />
+                <Setter Property="Padding" Value="2" />
+                <Setter Property="FontSize" Value="17" />
+                <Setter Property="BackgroundColor" Value="{StaticResource Blue}" />
+                <Setter Property="TextColor" Value="{StaticResource AliceBlue}" />
+            </Style>
+            <Style x:Key="ListSurfaceBorderStyle" TargetType="Border">
+                <Setter Property="Padding" Value="2" />
+                <Setter Property="BackgroundColor" Value="{StaticResource AliceBlue}" />
+                <Setter Property="Stroke" Value="{StaticResource MidnightBlue}" />
+                <Setter Property="StrokeThickness" Value="2" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

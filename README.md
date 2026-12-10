@@ -15,6 +15,8 @@ I created this project as a learning experience to see if GitHub Copilot could c
 
 Saved playlists refer to tracks by their file paths. Tracks that have been moved or removed are skipped when a playlist is loaded. Removing tracks from Up Next offers a choice between keeping or deleting the underlying files; read the confirmation before choosing.
 
+The previous playback queue is stored in the app's local data as `playback-state.json`. Existing playback state from earlier versions is restored and saved in this file on first use.
+
 ## Requirements
 
 - Windows 10 version 1809 or later, or Android 5.0 (API 21) or later, as specified by the project. Device and format support may vary.

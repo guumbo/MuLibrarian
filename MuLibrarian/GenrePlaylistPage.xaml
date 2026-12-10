@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:MusicContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                        xmlns:local="clr-namespace:MuLibrarian"
+                        x:Class="MuLibrarian.GenrePlaylistPage"
+                        Title="Genres">
+    <Grid Padding="20" RowDefinitions="Auto,*,Auto" RowSpacing="14">
+        <Grid ColumnDefinitions="Auto,4*,Auto" ColumnSpacing="8">
+            <Label Text="♫" Style="{StaticResource SectionHeader}" VerticalOptions="Center" SemanticProperties.Description="Genres" />
+            <Entry x:Name="GenreFilterEntry" Grid.Column="1" Placeholder="Genre Filter…" TextChanged="OnGenreFilterChanged" />
+            <Button Grid.Column="2" Text="×" Clicked="OnClearGenreFilterClicked" SemanticProperties.Description="Clear genre filter" />
+        </Grid>
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="12">
+            <Grid RowDefinitions="Auto,*" RowSpacing="6">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Available" Style="{StaticResource SectionHeader}" />
+                    <Border Grid.Column="1" Padding="8,4" BackgroundColor="{StaticResource AliceBlue}" Stroke="{StaticResource MidnightBlue}" StrokeThickness="1" StrokeShape="RoundRectangle 10">
+                        <Label x:Name="GenreCountLabel" Text="0 of 0" TextColor="{StaticResource MidnightBlue}" VerticalOptions="Center" />
+                    </Border>
+                </Grid>
+                <Border Grid.Row="1" Style="{StaticResource ListSurfaceBorderStyle}">
+                    <CollectionView x:Name="AvailableGenresView" SelectionMode="None" BackgroundColor="{StaticResource AliceBlue}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*,Auto" Padding="4" ColumnSpacing="8">
+                                    <Label Text="{Binding .}" VerticalOptions="Center" />
+                                    <Button Grid.Column="1" Text="▶" Clicked="OnAddGenreClicked" SemanticProperties.Description="Add genre to selection" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Border>
+            </Grid>
+            <Grid Grid.Column="1" RowDefinitions="Auto,*" RowSpacing="6">
+                <Label Text="Selected" Style="{StaticResource SectionHeader}" />
+                <Border Grid.Row="1" Style="{StaticResource ListSurfaceBorderStyle}">
+                    <CollectionView x:Name="SelectedGenresView" SelectionMode="None" BackgroundColor="{StaticResource AliceBlue}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="Auto,*" Padding="4" ColumnSpacing="8">
+                                    <Button Text="◀" Clicked="OnRemoveSelectedGenreClicked" SemanticProperties.Description="Return genre to available list" />
+                                    <Label Grid.Column="1" Text="{Binding .}" VerticalOptions="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Border>
+            </Grid>
+        </Grid>
+        <HorizontalStackLayout Grid.Row="2" Spacing="8">
+            <Button Text="☰ ▶" Clicked="OnGenerateGenrePlaylistClicked" SemanticProperties.Description="Generate and play genre playlist" />
+            <Button Text="▼ ☰" Clicked="OnQueueGenrePlaylistClicked" SemanticProperties.Description="Queue genres" />
+        </HorizontalStackLayout>
+    </Grid>
+</local:MusicContentPage>

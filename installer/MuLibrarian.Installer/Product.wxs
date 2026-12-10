@@ -1,0 +1,31 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="MuLibrarian"
+		   Manufacturer="guumbo"
+		   Version="1.0.2.0"
+		   UpgradeCode="6F1B7C2E-3A4D-4E5F-9B8C-1D2E3F4A5B6C"
+		   Scope="perMachine">
+	<MajorUpgrade DowngradeErrorMessage="A newer version of MuLibrarian is already installed." />
+	<MediaTemplate EmbedCab="yes" />
+
+	<StandardDirectory Id="ProgramFiles64Folder">
+	  <Directory Id="INSTALLFOLDER" Name="MuLibrarian" />
+	</StandardDirectory>
+
+	<StandardDirectory Id="ProgramMenuFolder">
+	  <Component Id="StartMenuShortcut" Guid="A7C3D9E1-5B2F-4C8A-8E6D-3F1B9A2C4D5E">
+		<Shortcut Id="StartMenuShortcutItem"
+				  Name="MuLibrarian"
+				  Target="[INSTALLFOLDER]MuLibrarian.exe"
+				  WorkingDirectory="INSTALLFOLDER" />
+		<RegistryValue Root="HKCU" Key="Software\guumbo\MuLibrarian" Name="ShortcutInstalled" Type="integer" Value="1" KeyPath="yes" />
+	  </Component>
+	</StandardDirectory>
+
+	<Feature Id="Main" Title="MuLibrarian" Level="1">
+	  <ComponentGroupRef Id="PublishComponents" />
+	  <ComponentRef Id="StartMenuShortcut" />
+	</Feature>
+
+	<ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+  </Package>
+</Wix>

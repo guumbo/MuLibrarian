@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:MusicContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                        xmlns:local="clr-namespace:MuLibrarian"
+                        x:Class="MuLibrarian.MainPage"
+                        Title="Now Playing">
+    <Grid RowDefinitions="*,Auto" BackgroundColor="{StaticResource LightSkyBlue}">
+        <Grid Grid.Row="0" RowDefinitions="*,Auto">
+            <Image x:Name="AlbumArtBackground" Aspect="AspectFit" IsVisible="False" />
+            <Border Grid.Row="1"
+                    Margin="12,4,12,10"
+                    Padding="12"
+                    BackgroundColor="Transparent"
+                    Stroke="{StaticResource MidnightBlue}"
+                    StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="5">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Label x:Name="PerformerLabel" Text="Performer: " FontSize="16" TextColor="{StaticResource MidnightBlue}" VerticalOptions="Center" />
+                        <Button x:Name="TrackDetailsButton" Grid.Column="1" Text="ⓘ" FontSize="22" Padding="4,0" MinimumWidthRequest="44" MinimumHeightRequest="40" BackgroundColor="{StaticResource Blue}" TextColor="{StaticResource AliceBlue}" Clicked="OnTrackDetailsClicked" IsEnabled="False" SemanticProperties.Description="Show track tags and file properties" />
+                    </Grid>
+                    <Label x:Name="AlbumLabel" Text="Album: " FontSize="16" TextColor="{StaticResource MidnightBlue}" />
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Label x:Name="TrackNumberLabel" Text="  " FontSize="16" FontAttributes="Bold" TextColor="{StaticResource MidnightBlue}" VerticalOptions="Start" />
+                        <Label x:Name="TrackTitleLabel" Grid.Column="1" Text="Nothing playing" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource MidnightBlue}" />
+                    </Grid>
+                    <Label x:Name="GenreLabel" FontSize="14" TextColor="{StaticResource MidnightBlue}" IsVisible="False" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" Margin="0,8,0,0">
+                        <Label x:Name="ElapsedTimeLabel" Text="00:00" FontSize="14" TextColor="{StaticResource MidnightBlue}" VerticalOptions="Center" />
+                        <Slider x:Name="PlaybackPositionSlider" Grid.Column="1" Minimum="0" Maximum="1" Value="0" ValueChanged="OnSeekBarValueChanged" IsEnabled="False" SemanticProperties.Description="Track playback position" />
+                        <Label x:Name="RemainingTimeLabel" Grid.Column="2" Text="--:--" FontSize="14" HorizontalTextAlignment="End" TextColor="{StaticResource MidnightBlue}" VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+        <Border Grid.Row="1" Margin="8,4" Padding="4" Stroke="{StaticResource MidnightBlue}" StrokeThickness="2" BackgroundColor="{StaticResource AliceBlue}" HorizontalOptions="Fill">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="14" />
+            </Border.StrokeShape>
+            <Grid ColumnDefinitions="*,*,*,*,*,*" ColumnSpacing="4" HorizontalOptions="Fill" x:Name="gridMediaButtons">
+                <Button Style="{StaticResource MediaButtonStyle}" Text="◀" FontSize="22" MaximumWidthRequest="68" MinimumWidthRequest="64" ImageSource="vinyl_record.png" ContentLayout="Right,0" Clicked="OnPreviousAlbumClicked" HorizontalOptions="Fill" SemanticProperties.Description="Previous album" />
+                <Button Grid.Column="1" Style="{StaticResource MediaButtonStyle}" Text="|◀" Clicked="OnPreviousTrackClicked" HorizontalOptions="Fill" SemanticProperties.Description="Previous track" />
+                <Button x:Name="PlayPauseButton" Grid.Column="2" Style="{StaticResource MediaButtonStyle}" Text="▶" Clicked="OnPlayPauseClicked" HorizontalOptions="Fill" SemanticProperties.Description="Play" />
+                <Button Grid.Column="3" Style="{StaticResource MediaButtonStyle}" Text="■" Clicked="OnStopClicked" HorizontalOptions="Fill" SemanticProperties.Description="Stop" />
+                <Button Grid.Column="4" Style="{StaticResource MediaButtonStyle}" Text="▶|" Clicked="OnNextTrackClicked" HorizontalOptions="Fill" SemanticProperties.Description="Next track" />
+                <Button Grid.Column="5" Style="{StaticResource MediaButtonStyle}" Text="▶" FontSize="22" MaximumWidthRequest="68" MinimumWidthRequest="64" ImageSource="vinyl_record.png" ContentLayout="Left,0" Clicked="OnNextAlbumClicked" HorizontalOptions="Fill" SemanticProperties.Description="Next album" />
+            </Grid>
+        </Border>
+    </Grid>
+</local:MusicContentPage>

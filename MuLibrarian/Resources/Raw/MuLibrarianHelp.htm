@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>μ Librarian Help</title>
+    <style>
+        body { font-family: system-ui, sans-serif; color: #191970; background: #f0f8ff; line-height: 1.5; max-width: 60rem; margin: auto; padding: 1rem; }
+        h1, h2 { color: #191970; }
+        h2 { border-bottom: 1px solid #6495ed; padding-bottom: .2rem; margin-top: 1.6rem; }
+        a { color: #174ca5; }
+        li { margin: .35rem 0; }
+        .warning { border-left: .3rem solid #b65b00; background: #fff7e6; padding: .5rem 1rem; }
+        kbd { font-family: inherit; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>μ Librarian Help</h1>
+    <p>μ Librarian scans your music folders and lets you browse and play your local library on Windows or Android.</p>
+    <nav aria-label="Help topics">
+        <a href="#start">Getting started</a> · <a href="#navigation">Navigation</a> ·
+        <a href="#play">Playback</a> · <a href="#browse">Performers and albums</a> ·
+        <a href="#genres">Genres</a> · <a href="#queue">Up Next</a> ·
+        <a href="#edit">Edit genres</a> · <a href="#troubleshooting">Troubleshooting</a>
+    </nav>
+
+    <h2 id="start">Getting started</h2>
+    <ol>
+        <li>Open <strong>Folders</strong> using the bottom navigation bar.</li>
+        <li>Select <strong>Choose folder</strong> (folder with a plus sign) and pick a music folder. Repeat for other folders. On Android, grant access when prompted.</li>
+        <li>Select <strong>Scan folders</strong> (⛶) to add the music to your library. The status area shows progress.</li>
+        <li>Browse <strong>Performers</strong>, <strong>Albums</strong>, or <strong>Genres</strong>, then play or add music to <strong>Up Next</strong>.</li>
+    </ol>
+    <p>Rescan after adding or changing files. To stop scanning a folder in future, select it in Folders and use the folder-minus button; this does not delete the folder.</p>
+
+    <h2 id="navigation">Navigation and Back</h2>
+    <p>The bottom bar opens Now Playing, Up Next, Performers, Albums, Genres, Folders, and Scan Log. The status area above it displays messages and scan progress.</p>
+    <p>Where the platform provides a Back button, Back from Albums goes to Up Next; Back from Up Next, Performers, Genres, Folders, or Scan Log goes to Now Playing. Back on Now Playing asks whether to exit. Open dialogs have their own Back or Close behavior.</p>
+
+    <h2 id="play">Now Playing</h2>
+    <p>Use the controls below the artwork for previous album, previous track, play/pause, stop, next track, and next album. Drag the position slider to seek when the player supports it. The <strong>ⓘ</strong> button opens Track Details, including tags, audio properties, and file properties.</p>
+
+    <h2 id="browse">Performers and albums</h2>
+    <p>Filter the performer list by name and select a performer to show their albums. On Albums, filter by album or performer; <strong>×</strong> clears the filter and shows albums from all performers. Use an album's <strong>▶</strong> button to replace the queue and play it, or <strong>▼ ☰</strong> to add it to Up Next.</p>
+
+    <h2 id="genres">Build a genre playlist</h2>
+    <ol>
+        <li>On <strong>Genres</strong>, type in Genre Filter to narrow the Available list; <strong>×</strong> clears the filter.</li>
+        <li>Use <strong>▶</strong> beside a genre to move it to Selected; use <strong>◀</strong> to remove it from the selection. You may select more than one genre.</li>
+        <li>Choose <strong>☰ ▶</strong> to replace Up Next with matching tracks and start playback, or <strong>▼ ☰</strong> to add matching tracks to the existing queue.</li>
+    </ol>
+    <p>Tracks matching any selected genre are included once in the generated selection. Genre names come from your music files' tags.</p>
+
+    <h2 id="queue">Up Next and saved playlists</h2>
+    <ul>
+        <li>Use <strong>▶</strong> beside a track to play it. Its <strong>⋮</strong> menu offers track and folder deletion actions.</li>
+        <li>Use <strong>💾</strong> to save the current queue as a named playlist and <strong>📂</strong> to load a saved playlist into Up Next. Missing or moved files are skipped.</li>
+        <li>Check tracks and select <strong>🗑</strong> to remove them from Up Next. The prompt offers <strong>Keep files</strong> or <strong>Delete files</strong>; read it carefully.</li>
+    </ul>
+    <p class="warning"><strong>Deleting from the device is permanent.</strong> The track menu can delete a track or selected folders and their contents. Review the confirmation before proceeding.</p>
+    <p>The app also saves the current queue, track, and playback position in its local data for restoration. Named playlists store file paths rather than copies of audio files.</p>
+
+    <h2 id="edit">Edit a track's genres</h2>
+    <ol>
+        <li>Start a track, open <strong>ⓘ Track Details</strong>, and select the pencil beside <strong>Genre</strong>.</li>
+        <li>Filter Available genres and use the arrows to add or remove selections. Use <strong>+</strong> to create a genre or the pencil beside a selected genre to change it. Genre names cannot contain commas or semicolons.</li>
+        <li>Use <strong>💾 Save track</strong> to save to the current file, or the <strong>record + 💾 Save album</strong> button to apply the selected list to the album.</li>
+    </ol>
+    <p class="warning">Album save replaces the genre list on <strong>every library track with the same performer and album</strong>, after confirmation. An empty selection removes all genres after confirmation. Playback stops when the current track is updated. The app writes tags to the music files, so they must be writable; keep backups of files you cannot replace.</p>
+    <p>If some files cannot be updated, the editor reports which operations failed. Check those files and rescan the library if prompted.</p>
+
+    <h2 id="troubleshooting">Troubleshooting and Scan Log</h2>
+    <ul>
+        <li><strong>No music or missing genres:</strong> confirm the folder is selected and accessible, scan again, and check Scan Log. Genre browsing depends on tags present in the files.</li>
+        <li><strong>Cannot play or edit a file:</strong> check that it still exists and that the app has permission to access it. Editing also requires write access. Audio format support depends on the device.</li>
+        <li><strong>Scan Log:</strong> review warnings from a scan. <strong>Performance</strong> shows recent scan timings and suggestions; <strong>Export SQLite DB</strong> copies the library database to a selected folder.</li>
+        <li><strong>Playback state or playlist problems:</strong> read the status message. Moved or deleted tracks cannot be restored from their old paths; rescan and rebuild the queue as needed.</li>
+    </ul>
+</body>
+</html>
